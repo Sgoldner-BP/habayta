@@ -45,7 +45,8 @@ if(can){
  addEventListener('online',()=>{if(st!='done'&&st!='going')go()});addEventListener('offline',()=>{if(['going','check','trouble'].includes(st))stop('offline')});
  net?.addEventListener?.('change',()=>{if(st=='going'&&metered()&&get()!='go')stop('wait');else if(st=='wait'&&!metered())go()});
  addEventListener('click',e=>{const b=e.target.closest?.('[data-off]');if(!b)return;if(b.dataset.off=='stop'){put('paused');stop('paused')}else{put(metered()?'go':null);to('check');go()}});
- addEventListener('load',()=>setTimeout(()=>{navigator.storage?.persist?.().catch(()=>{});go()},600));
+ /* the Home Screen tile's picture comes first: a phone that can't get it may draw a plain letter instead */
+ addEventListener('load',()=>setTimeout(async()=>{navigator.storage?.persist?.().catch(()=>{});await Promise.race([Promise.allSettled([...document.querySelectorAll('link[rel*=icon],link[rel=manifest]')].map(l=>F(l.href,{priority:'high'}).then(r=>r.arrayBuffer()))),nap(6000)]);go()},300));
 }
 /* on the first screen it sits on the picture, so it's always in sight and moves nothing. There's no Settings button there yet. */
 const FIRST={check:()=>'Checking which sounds are saved.',going:()=>`Downloading sounds (46 MB) to play without internet: ${pct()}%. You can start now.`,wait:()=>'You can start now. Data Saver is on, so to play without internet, download the sounds in Settings later.',offline:()=>'You\'re offline. Some sounds may be missing.',done:()=>LINE.done()},first=()=>(FIRST[st]||(()=>'You can start now. Not all sounds are saved, so you\'ll need internet for some of them.'))();
