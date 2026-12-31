@@ -95,3 +95,4 @@ input[type=text]{width:100%;min-height:46px;border-radius:12px;border:1.500px so
 .bk{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--soft);color:var(--ink);font:16px/1.4 ui-monospace,monospace;word-break:break-all;resize:vertical}
 @media(prefers-reduced-motion:reduce){#splash{transition:none}.mk.hit{animation:none}}
 .mk{outline:none}.mk:focus-visible circle{stroke:var(--pink);stroke-width:3}
+.offl{height:42px}.offl.none{display:none}.offs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#offb:empty{display:none}#offb .btn{width:100%}
