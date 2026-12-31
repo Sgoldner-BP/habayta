@@ -7,25 +7,25 @@
  "theme_color": "#0f5f68",
  "icons": [
   {
-   "src": "tile-192-9dee9a.png",
+   "src": "tile-192-d2c718.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "tile-192-9dee9a.png",
+   "src": "tile-round-192-83b974.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "tile-512-5adf68.png",
+   "src": "tile-512-2aa610.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "tile-512-5adf68.png",
+   "src": "tile-round-512-80497c.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
