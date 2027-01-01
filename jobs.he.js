@@ -85,7 +85,7 @@ const S3={id:'jcall',name:'The boss calls',light:'night',set:'phone',as:'parent'
  beats:[
  speak('ronen','jc_hi',[op('erev',1,[]),op('shalom',1,[])],{open:1}),
  speak('ronen','jc_can',[op('jc_six',1,[['ronen','jc_yes6']]),op('jc_can8',1,[['ronen','jc_can']])],{open:1,hint:'You can see what he wants. You don\'t have to say yes.'}),
- speak('ronen','jc_can',[op('jc_sick',1,[['ronen','jc_whatis']]),op('p_tired',0,[['ronen','jo_me']])],{open:1,hint:'{lil} is lying on your couch, very warm. Tell him.'}),
+ speak('ronen','jc_can',[op('jc_sick',1,[['ronen','jc_whatis']]),op('p_tired',0,[['ronen','jo_me']])],{open:1,hint:'{lil} is lying on your couch, and feels warm. Tell him.'}),
  speak('ronen','jc_whatis',[op('jc_fev',1,[['ronen','jc_ref']]),op('jc_no',0,[['ronen','l_maQ']])],{}),
  speak('ronen','jc_whenQ',[op('jc_9',1,[['ronen','k_ok']]),op('jc_6',0,[['ronen','jc_6R']])],{f:['bub','nine_'],hint:'You can be there at nine.'}),fx('bub',''),
  speak('ronen','jc_milk',[op('jc_line',1,[['ronen','l_maQ']]),op('jd_shr',1,[['ronen','k_uf']])],{open:1}),

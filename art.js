@@ -54,7 +54,7 @@ man:{h:180,skin:'#e0a77c',sk2:'#c08659',hair:'#4a3328',top:'#3f7fb0',top2:'#2d61
 woman:{h:176,skin:'#e0a77c',sk2:'#c08659',hair:'#5a2f22',top:'#e07a4a',top2:'#bf5e31',leg:'#33507d',leg2:'#263e63',shoe:'#2b2a30',skirt:1,scarf:'#17939b',scarf2:'#0f6d75',bag:1}};
 function person(id,x,y,o={}){const p=PP[id],k=p.kid,H=p.h,hw=k?20:p.wide?33:27,hr=k?24:25,hy=-H+hr,sh=-H+hr*2+4,hip=p.hip||(k?-38:-78);
  const l=o.l||[-hw-8,hip+4],r=o.r||[hw+8,hip+4],arm=(sx,sy,[hx,hy2],c)=>{const mx=(sx+hx)/2+(sx<0?-9:9),my=(sy+hy2)/2+9;return S(`M${sx} ${sy}Q${mx} ${my} ${hx} ${hy2}`,c,k?11:15)+E(hx,hy2,k?6.5:8,k?6.5:8,p.skin)};
- const legs=o.half?'':p.skirt?D(`M${-hw+3} ${hip-6}h${hw*2-6}l9 ${-hip-8}h${-hw*2-12}z`,p.leg)+D(`M6 ${hip-6}h${hw-9}l9 ${-hip-8}h${-hw+4}z`,p.leg2)+R(-15,-14,10,12,p.sk2)+R(5,-14,10,12,p.sk2)+D('M-19 0c0-6 6-8 15-6v6zM4 0v-6c9-2 15 0 15 6z',p.shoe):
+ const legs=o.half?'':o.sit?R(-hw+3,hip-6,hw-4,19,p.leg,8)+R(1,hip-6,hw-4,19,p.leg2,8)+R(-hw+6,hip+8,hw-10,-hip-10,p.leg,4)+R(4,hip+8,hw-10,-hip-10,p.leg2,4)+D(`M${-hw+2} 0c0-7 6-9 ${hw-6}-7v7zM3 0v-7c${hw-12}-2 ${hw-4} 0 ${hw-4} 7z`,p.shoe):p.skirt?D(`M${-hw+3} ${hip-6}h${hw*2-6}l9 ${-hip-8}h${-hw*2-12}z`,p.leg)+D(`M6 ${hip-6}h${hw-9}l9 ${-hip-8}h${-hw+4}z`,p.leg2)+R(-15,-14,10,12,p.sk2)+R(5,-14,10,12,p.sk2)+D('M-19 0c0-6 6-8 15-6v6zM4 0v-6c9-2 15 0 15 6z',p.shoe):
   R(-hw+5,hip-4,hw-7,-hip,p.leg,4)+R(2,hip-4,hw-7,-hip,p.leg2,4)+D(`M${-hw+1} 0c0-7 6-9 ${hw-4}-7v7zM3 0v-7c${hw-10}-2 ${hw-2} 0 ${hw-2} 7z`,p.shoe);
  const body=D(`M${-hw} ${sh+12}c0-10 8-14 16-14h${hw*2-32}c8 0 16 4 16 14l-2 ${hip-sh-6}h${-hw*2+4}z`,p.top)+D(`M7 ${sh-2}h${hw-23}c8 0 16 4 16 14l-2 ${hip-sh-6}h-17c6-14 6-30 3-${Math.max(8,hip-sh)}z`,p.top2)
   +(p.apron?D(`M${-hw+9} ${sh+22}h${hw*2-18}l4 62h${-hw*2+10}z`,'#fbf3e4')+S(`M${-hw+12} ${sh+48}h${hw*2-24}`,'#d7447a',3):'')+(p.apronG?D(`M${-hw+7} ${sh+18}h${hw*2-14}l3 60h${-hw*2+8}z`,'#2f7d57')+D(`M6 ${sh+18}h${hw-13}l3 60h-20z`,'#235f42'):'')+(p.badge?D(`M-20 ${sh+22}l8-4 8 4v8q-3 6-8 7-5-1-8-7z`,'#e3b23c')+S(`M${-hw+3} ${sh+6}h12M${hw-15} ${sh+6}h12`,'#e3b23c',3):'')+(p.purse?S(`M14 ${sh+4}L-22 ${sh+60}`,'#7a2f4e',3)+R(-34,sh+56,22,18,'#7a2f4e',4):'');
@@ -133,16 +133,16 @@ function shop(st){const lt=st.light,n=lt!='day'&&lt!='golden';
  s+=R(6,16,10,300,'#b87a3c')+R(384,16,10,300,'#96602b');
  /* upper shelf */
  const tin=(x,y,c,h=30)=>R(x,y-h,20,h,c,2)+R(x+13,y-h,7,h,'#0002')+R(x,y-h+8,20,9,'#fff8');
- for(let i=0;i<8;i++)s+=tin(26+i*22,78,['#d63f50','#f0c23b','#e07a4a','#8b4a9c'][i%4],26+(i%3)*5);
- for(let i=0;i<7;i++)s+=E(222+i*22,68,9,10,'#e98a2e')+E(219+i*22,65,3,3,'#ffc57c');
+ s+='<g data-o="cans">';for(let i=0;i<8;i++)s+=tin(26+i*22,78,['#d63f50','#f0c23b','#e07a4a','#8b4a9c'][i%4],26+(i%3)*5);s+='</g><g data-o="oranges">'+R(212,44,160,36,'transparent');
+ for(let i=0;i<7;i++)s+=E(222+i*22,68,9,10,'#e98a2e')+E(219+i*22,65,3,3,'#ffc57c');s+='</g>';
  s+=`<g data-o="water">${G(48,158,.92,I.water())}${G(74,158,.92,I.water())}</g><g data-o="coffee">${G(130,158,.9,R(-15,-42,30,42,'#5a2f1c',3)+R(4,-42,11,42,'#42200f',3)+R(-11,-32,22,18,'#f0c23b',2)+`<text y="-19" text-anchor="middle" font-size="10" font-weight="800" fill="#5a2f1c" font-family="Rubik">קפה</text>`)}</g>`;
  s+=`<g data-o="tea">${G(182,158,.9,R(-18,-28,36,28,'#2e7d46',2)+R(-18,-28,36,8,'#58a765')+`<text y="-7" text-anchor="middle" font-size="11" font-weight="800" fill="#fff7e6" font-family="Rubik">תה</text>`)}</g><g data-o="sugar">${G(238,158,.9,R(-14,-34,28,34,'#fff',3)+R(5,-34,9,34,'#d9e0ea',3)+`<text y="-13" text-anchor="middle" font-size="10" font-weight="800" fill="#d7447a" font-family="Rubik">סוכר</text>`)}</g>`;
  s+=`<g data-o="milk">${R(296,112,76,46,'#0d4a53',3)} ${S('M300 158h68','#bfe3e6',2)}<g fill="none" stroke="#8fd3ea" stroke-width="1.500" stroke-dasharray="3 3" opacity=".8"><path d="M306 156v-22l4-8h10l4 8v22zM346 156v-22l4-8h10l4 8v22z"/></g><text x="335" y="150" text-anchor="middle" font-size="13" font-weight="800" fill="#8fd3ea" font-family="Rubik">חלב</text></g>`;
- for(let i=0;i<5;i++)s+=tin(24+i*22,238,['#17939b','#fff7e6','#e0457b'][i%3],30);
+ s+='<g data-o="cans">';for(let i=0;i<5;i++)s+=tin(24+i*22,238,['#17939b','#fff7e6','#e0457b'][i%3],30);s+='</g>';
  /* counter */
  s+=E(205,322,190,14,'#0003')+`<g id="cast0"></g>`+R(-400,318,1200,14,'#e0a45c')+D('M-400 332h1200v74H-400z','#b5733a')+[0,1,2,3,4,5,6].map(i=>R(8+i*57,340,48,58,'#a4632d',3)).join('');
  s+=`<g data-o="bread">${G(56,320,1.05,I.bread())}${G(92,320,.9,I.bread())}</g><g data-o="eggs" id="eggsO">${G(158,320,1,I.eggs())}</g>`;
- s+=R(330,284,52,34,'#6c748b',4)+R(335,289,28,12,'#bfe3d0',2)+[0,1,2].map(i=>R(336+i*14,305,10,7,'#d6dfe8',1)).join('');
+ s+='<g data-o="kupa">'+R(330,284,52,34,'#6c748b',4)+R(335,289,28,12,'#bfe3d0',2)+[0,1,2].map(i=>R(336+i*14,305,10,7,'#d6dfe8',1)).join('')+'</g>';
  s+=D('M-400 406h1200v120H-400z','#d9c3a0')+[0,1,2,3,4].map(i=>D(`M${i*90-20} 406h44l-44 120h-66z`,'#c9ae86')).join('');
  s+=`<g id="cast"></g><g id="stuff"></g>`+tint(n?'dusk':'day')+(n?E(200,60,210,120,'url(#gl)','opacity=".6"'):'')+'</g>';return s}
 function kitchen(st){const lt=st.light,n=LT[lt][8]>.3,F=st.fri;
@@ -155,7 +155,7 @@ function kitchen(st){const lt=st.light,n=LT[lt][8]>.3,F=st.fri;
  for(let i=0;i<14;i++)s+=R(i*30-6,206,30,28,'#fff7e6',0,'stroke="#d8c8ac" stroke-width="1"')+D(`M${i*30+9} 210l8 10-8 10-8-10z`,i%2?'#1f87b8':'#17939b')+E(i*30+9,220,2.500,2.500,'#f0c23b');
  s+=D('M-400 380h1200v140H-400z','#c98d5f')+[0,1,2,3,4,5,6,7,8].map(r=>[0,1,2,3,4,5,6,7].map(k=>(r+k)%2?R(k*54-10,380+r*15,54,15,'#b87a4c'):'').join('')).join('');
  s+=`<g id="cast"></g>`;
- s+=`<g data-o="chair" id="ch">${G(66,440,1.250,I.chair())}</g>`;
+ s+=`<g data-o="chair" id="ch">${G(66,440,1.250,I.chair())}</g><g id="cast1"></g>`;
  const cl=F?['#fffdf6','#e2dcd0','#c9b26a']:['#f3e9d6','#d8c8ac','#d7447a'];
  s+=`<g data-o="table" id="tb">${E(226,448,150,8,'#0003')}${R(110,350,10,96,'#7b4a2b',2)}${R(330,350,10,96,'#5f3720',2)}${D('M96 326h262l22 28H76z',cl[0])}${D('M76 354h304v44c-14 8-28-4-42 2s-28-6-42 0-28-6-42 0-28-6-42 0-28-6-42 0-28-6-42 0-32 4-52-4z',cl[0])}${D('M290 354h90v44c-14 8-28-4-42 2s-28-6-42 0z',cl[1])}${S('M78 384c100 8 200 8 300 0',cl[2],4)}${D('M76 354h304v5H76z','#0001')}</g>`;
  if(!F)s+=`<g data-o="coffee">${G(150,346,.95,I.coffee())}</g><g data-o="tea">${G(208,347,.95,I.tea())}</g><g data-o="sugar">${G(262,346,.85,I.sugar())}</g>`;
