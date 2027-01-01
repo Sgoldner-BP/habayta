@@ -8,7 +8,7 @@
 const P=window.PACK,{W,O,L}=P,g=(m,f)=>({m,f}),by=(b,m,f)=>({m,f,by:b});
 Object.assign(W,{
 lehitpalel:['לְהִתְפַּלֵּל','להתפלל','lehitpalél','to pray'],tehilim:['תְּהִילִּים','תהילים','tehilím','Psalms'],hut:['חוּט','חוט','khut','string, thread','string'],lizkor:['לִזְכּוֹר','לזכור','lizkór','to remember'],
-binyan:['בִּנְיָן','בניין','binyán','building'],zug:['זוּג','זוג','zug','pair, couple'],meara:['מְעָרָה','מערה','me\'ará','cave'],hinam:['חִינָּם','חינם','khinám','free, for nothing'],kesef:['כֶּסֶף','כסף','késef','silver; also money'],liknot:['לִקְנוֹת','לקנות','liknót','to buy'],kivsa:['כִּבְשָׂה','כבשה','kivsá','sheep'],
+binyan:['בִּנְיָן','בניין','binyán','building; construction'],zug:['זוּג','זוג','zug','pair, couple'],meara:['מְעָרָה','מערה','me\'ará','cave'],hinam:['חִינָּם','חינם','khinám','free, for nothing'],kesef:['כֶּסֶף','כסף','késef','silver; also money'],liknot:['לִקְנוֹת','לקנות','liknót','to buy'],kivsa:['כִּבְשָׂה','כבשה','kivsá','sheep'],
 yam:['יָם','ים','yam','sea'],agam:['אֲגַם','אגם','agám','lake'],sira:['סִירָה','סירה','sirá','boat'],geshem:['גֶּשֶׁם','גשם','géshem','rain'],dayag:['דַּייָּג','דייג','dayág','fisherman'],reshet:['רֶשֶׁת','רשת','réshet','net'],limshokh:['לִמְשׁוֹךְ','למשוך','limshókh','to pull'],hor:['חוֹר','חור','khor','hole'],ruah:['רוּחַ','רוח','rú\'akh','wind; also spirit'],
 teala:['תְּעָלָה','תעלה','te\'alá','trench, channel'],milhama:['מִלְחָמָה','מלחמה','milkhamá','war'],miklat:['מִקְלָט','מקלט','miklát','shelter'],radio:['רַדְיוֹ','רדיו','rádyo','radio','radio'],rahok:['רָחוֹק','רחוק','rakhók','far'],makom:['מָקוֹם','מקום','makóm','place, room']});
 const o=(id,ze,n,the,sn,sthe,en,k)=>O[id]=[ze,n,the,sn,sthe,en,k];

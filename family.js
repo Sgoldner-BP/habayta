@@ -61,6 +61,8 @@ function plan(){if(!P.JOBSC)return;const [me,ot]=sexy(),j=jobsNow(),hm=home(),sg
  if(pt&&fire&&pt!=fire)by.stairs.porch={...by.stairs.porch,next:''};
  if(pt!='parent')by.rahel.beats=by.rahel.beats.map(x=>x.ln=='ra_name'?{...x,hint:'She\'ll say a prayer for anyone you name. Eli still has that knee, and Noam was coughing this morning.',opts:x.opts.map(o=>({...o,ln:o.ln=='ra_aliza'?'ra_eli':'ra_noam'}))}:x)
  {const at=/^(pt|nurse)$/.test(j[me]);P.L.b_hereG=at?B0.yes:P.L.b_just;P.L.b_newG=at?B0.nw:P.L.b_justnew}const tw=team=='spouse'?ot:me;if(team)P.L.jw_me=P.JOBME[j[tw]];
+ /* "I have work tomorrow" only from people who have work; otherwise it's an appointment */
+ const idle=(hm=='single'?[me]:[me,ot]).some(w=>!j[w]||/^(home|learn)$/.test(j[w]));B0.wk??=P.L.n_work;P.L.n_work=idle?P.L.n_tor:B0.wk;if(idle)P.BACK.plans=JSON.parse(JSON.stringify(P.BACK.plans).replace('"bagpic"','"clinicpic"'));
  P.ALL.splice(0,999,...all,...P.SIDE);
  const W=new Set,add=l=>{if(!l)return;if(Array.isArray(l)){for(const m of String(l[0]).matchAll(/\/([\w-]+)/g))W.add(m[1])}else if(l.mix)l.mix.forEach(add);else{add(l.m);add(l.f)}};
  const see=v=>{if(typeof v=='string'){if(Object.hasOwn(P.L,v))add(P.L[v])}else if(v&&typeof v=='object')Object.values(v).forEach(see)};see([...P.SC,...P.SIDE]);P.OUT=new Set;const J=new Set;for(const s of all)if(!P.SC.includes(s)){const keep=new Set(W);see(s);for(const w of W)if(!keep.has(w)){J.add(w)}W.clear();keep.forEach(w=>W.add(w))}if(hm=='family')P.SOLOW?.forEach(w=>J.add(w));P.OUT=J}

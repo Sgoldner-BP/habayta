@@ -113,9 +113,9 @@ candles:['אֵלֶּה/ele','נֵרוֹת/nerot','הַנֵּרוֹת/nerot','ner
 key:['זֶה/ze','מַפְתֵּחַ/mafteah','הַמַּפְתֵּחַ/mafteah','maftéakh','hamaftéakh','key','ze']};
 const pl=o=>O[o][6]=='éle',cap=s=>s[0].toUpperCase()+s.slice(1);
 const T={ /* lines the engine builds itself */
- thisIs:o=>[O[o][0]+' '+O[o][1]+'.',cap(O[o][6])+' '+O[o][3]+'.',(O[o][6]=='éle'?'These are ':'This is ')+(({bread:1,milk:1,water:1,coffee:1,tea:1,sugar:1,wine:1,eggs:1,hala:1,candles:1})[o]||O[o][6]=='éle'||/^(bus|n)\d/.test(o)?'':'a ')+O[o][5]+'.'],
+ thisIs:o=>[O[o][0]+' '+O[o][1]+'.',cap(O[o][6])+' '+O[o][3]+'.',(O[o][5]=='bicycle'?'This is a ':O[o][6]=='éle'?'These are ':'This is ')+(({bread:1,milk:1,water:1,coffee:1,tea:1,sugar:1,wine:1,eggs:1,hala:1,candles:1,takeaway:1})[o]||O[o][6]=='éle'||/^(bus|n)\d/.test(o)?'':O[o][5].startsWith('neighbors')?'the ':/^[aeiou]/.test(O[o][5])?'an ':'a ')+O[o][5]+'.'],
  just:o=>[O[o][1]+'?',cap(O[o][3])+'?',cap(O[o][5])+'?'],
- where:o=>['אֵיפֹה/efo '+O[o][2]+'?','Éifo '+O[o][4]+'?',(pl(o)?'Where are the ':/^(bus|n)\d/.test(o)?'Where\'s ':'Where\'s the ')+O[o][5]+'?'],
+ where:o=>['אֵיפֹה/efo '+O[o][2]+'?','Éifo '+O[o][4]+'?',(pl(o)&&O[o][5]!='bicycle'?'Where are the ':/^(bus|n)\d/.test(o)?'Where\'s ':'Where\'s the ')+O[o][5]+'?'],
  please:o=>[O[o][1]+', בְּבַקָּשָׁה/bevakasha.',cap(O[o][3])+', bevakashá.',cap(O[o][5])+', please.'],
  here:o=>['הִנֵּה/hine '+O[o][2]+'!','Hiné '+O[o][4]+'!',(pl(o)?'There are the ':'There\'s the ')+O[o][5]+'!']};
 const L={
